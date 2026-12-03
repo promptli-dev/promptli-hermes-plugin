@@ -38,8 +38,6 @@ Every write (send, call, schedule) asks the user for approval first (the server 
 ## Rules for calls
 - **Say you are an AI.** An `opening` must say so ("Hi, this is Ada, an AI assistant calling for Sam").
   The plugin refuses an opening that does not.
-- **Calling hours.** Calls to Indian numbers (+91) only between 9 AM and 9 PM IST (TRAI). Outside that
-  window use `schedule_call` with an ISO 8601 `run_at` that has a timezone. The plugin refuses the rest.
 - Get the user's go-ahead before calling anyone who has not contacted the agent first.
 
 ## Errors

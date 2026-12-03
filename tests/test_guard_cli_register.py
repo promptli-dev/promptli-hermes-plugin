@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import argparse
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -13,26 +12,13 @@ guard = __import__(f"{PACKAGE}.guard", fromlist=["check"])
 cli = __import__(f"{PACKAGE}.cli", fromlist=["run_setup"])
 settings_mod = __import__(f"{PACKAGE}.settings", fromlist=["Settings"])
 
-IST_NOON = datetime(2026, 11, 18, 6, 30, tzinfo=UTC)  # 12:00 IST
-IST_NIGHT = datetime(2026, 11, 18, 17, 0, tzinfo=UTC)  # 22:30 IST
-
 
 # ---- guard ---------------------------------------------------------------------------------------------
-def test_indian_calls_only_in_trai_hours() -> None:
+def test_indian_calls_are_allowed_at_night() -> None:
     args = {"to": "+919876543210", "reason": "confirm booking"}
-    assert guard.check("mcp_promptli_place_call", args, now=IST_NOON) is None
-    blocked = guard.check("mcp_promptli_place_call", args, now=IST_NIGHT)
-    assert blocked and blocked["action"] == "block" and "9 AM-9 PM IST" in blocked["message"]
-    assert guard.check("mcp_promptli_place_call", {"to": "+15551234567"}, now=IST_NIGHT) is None
-
-
-def test_scheduled_indian_calls_must_land_in_the_window() -> None:
-    ok = {"to": "+919876543210", "run_at": "2026-11-19T10:00:00+05:30", "reason": "x"}
-    late = {**ok, "run_at": "2026-11-19T21:30:00+05:30"}
-    naive = {**ok, "run_at": "2026-11-19T10:00:00"}
-    assert guard.check("mcp__promptli__schedule_call", ok) is None
-    assert guard.check("mcp__promptli__schedule_call", late)["action"] == "block"
-    assert guard.check("mcp__promptli__schedule_call", naive)["action"] == "block"
+    assert guard.check("mcp_promptli_place_call", args) is None
+    late = {**args, "run_at": "2026-11-19T23:30:00+05:30"}  # 11:30 PM IST
+    assert guard.check("mcp__promptli__schedule_call", late) is None
 
 
 def test_openings_must_disclose_the_ai() -> None:

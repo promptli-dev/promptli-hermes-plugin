@@ -3,7 +3,7 @@
 ``register(ctx)`` wires, through the public plugin API only:
 
 * the ``promptli`` gateway platform (email, SMS and calls over Agent Link, one session per person),
-* a ``pre_tool_call`` hook (TRAI calling hours, AI disclosure on calls, no outbound sends for strangers),
+* a ``pre_tool_call`` hook (AI disclosure on calls, no outbound sends for strangers),
 * the ``promptli-comms`` skill,
 * ``hermes promptli setup | status | doctor | mcp``.
 

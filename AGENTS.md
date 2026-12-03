@@ -8,7 +8,7 @@ expect. Keep it thin: framing, state and call drivers belong in `promptli-gatewa
   (user plugins load in every `hermes` process); the SDK and adapter load lazily.
 - `adapter.py`: `PromptliAdapter(BasePlatformAdapter)`: Agent Link consumer, sender checks, routes, send.
 - `bridge.py`: `HermesTurnBridge`, a promptli-gateway `RuntimeAdapter` that runs call turns as Hermes events.
-- `guard.py`: TRAI calling hours, AI disclosure, no outbound tools in strangers' sessions.
+- `guard.py`: AI disclosure, no outbound tools in strangers' sessions.
 - `settings.py`, `store.py`, `prompts.py`, `cli.py`, `skills/promptli-comms/SKILL.md`.
 
 Rules:
