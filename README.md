@@ -99,8 +99,6 @@ Settings live in the active Hermes profile's `.env` (written by setup), or under
 | `PROMPTLI_BASE_URL` | `https://api.comms.promptli.com` | For local or test stacks |
 
 Rules the plugin enforces (a `pre_tool_call` hook):
-- **Calling hours:** calls to Indian numbers (+91) only between 9 AM and 9 PM IST (TRAI), whether placed
-  now or scheduled.
 - **AI disclosure:** a call's `opening` must say the caller is an AI; voice turns tell Hermes to say so.
 - **Strangers:** in a conversation someone else started, the outbound Promptli tools are refused unless
   that person is in `PROMPTLI_ALLOWED_USERS`.
